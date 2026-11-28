@@ -323,7 +323,7 @@ function Index() {
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
       window.location.replace(inviteUrl);
-    }, 10_000);
+    }, 5_000);
 
     return () => window.clearTimeout(timeoutId);
   }, []);

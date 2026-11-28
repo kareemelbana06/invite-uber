@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -24,9 +24,6 @@ const inviteCode = "5gvv48a";
 const inviteUrl = "https://www.uber.com/sa/ar/s/c/deliver/?invite_code=5gvv48a";
 
 export const Route = createFileRoute("/")({
-  beforeLoad: () => {
-    throw redirect({ href: inviteUrl });
-  },
   head: () => ({
     meta: [
       { title: "Start Your Journey With Uber" },
@@ -73,8 +70,16 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  component: Index,
+  component: RedirectToInvite,
 });
+
+function RedirectToInvite() {
+  useEffect(() => {
+    window.location.replace(inviteUrl);
+  }, []);
+
+  return null;
+}
 
 /* ---------------------------------- data --------------------------------- */
 

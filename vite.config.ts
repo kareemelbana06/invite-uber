@@ -4,7 +4,7 @@ import { nitro } from "nitro/vite";
 export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
-    pages: [{ path: "/", prerender: { enabled: true, crawlLinks: false } }],
+    pages: [{ path: "/", prerender: { enabled: false, crawlLinks: false } }],
   },
   vite: {
     plugins: [nitro({ preset: "vercel" })],

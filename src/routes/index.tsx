@@ -70,16 +70,8 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  component: RedirectToInvite,
+  component: Index,
 });
-
-function RedirectToInvite() {
-  useEffect(() => {
-    window.location.replace(inviteUrl);
-  }, []);
-
-  return null;
-}
 
 /* ---------------------------------- data --------------------------------- */
 
@@ -327,6 +319,14 @@ function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
 
 function Index() {
   const year = new Date().getFullYear();
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      window.location.replace(inviteUrl);
+    }, 10_000);
+
+    return () => window.clearTimeout(timeoutId);
+  }, []);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
